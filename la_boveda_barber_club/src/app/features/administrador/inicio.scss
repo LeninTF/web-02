@@ -1,0 +1,26 @@
+.small { font-size: 12.5px; }
+.ranking { display: flex; flex-direction: column; gap: 12px; }
+.rank-row { display: flex; align-items: center; gap: 10px; }
+.rank-pos {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center;
+  font-size: 11px; font-weight: 700; color: var(--gold-strong); background: color-mix(in srgb, var(--gold) 16%, transparent);
+}
+.rank-info { flex: 0 0 150px; display: flex; flex-direction: column; min-width: 0; }
+.rank-info strong { font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-info small { font-size: 10.5px; }
+.rank-bar { flex: 1; height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.rank-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--violet)); }
+.rank-value { flex: 0 0 auto; font-size: 12.5px; color: var(--text); min-width: 76px; text-align: right; }
+
+.stock-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.stock-row:last-child { border-bottom: none; }
+.stock-row .material-symbols-rounded { font-size: 20px; color: var(--warning); }
+.stock-info { flex: 1; display: flex; flex-direction: column; }
+.stock-info strong { font-size: 12.5px; color: var(--text); }
+.stock-info small { font-size: 11px; }
+.low-badge { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); padding: 3px 7px; border-radius: 999px; }
+
+@media (max-width: 620px) {
+  .rank-info { flex-basis: 100px; }
+  .rank-value { min-width: 60px; font-size: 11.5px; }
+}

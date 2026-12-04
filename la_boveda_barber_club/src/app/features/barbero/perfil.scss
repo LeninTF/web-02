@@ -1,0 +1,39 @@
+.small { font-size: 12.5px; }
+.profile-head { background: radial-gradient(420px 220px at 100% 0%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%), var(--surface); }
+.head-body { display: flex; align-items: center; gap: 18px; }
+.head-info { flex: 1; min-width: 0; }
+.head-info h2 { margin: 0; font-size: 1.5rem; color: var(--text); }
+.head-info p { margin: 4px 0 8px; font-size: 13px; }
+.owner { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold-strong); background: color-mix(in srgb, var(--gold) 16%, transparent); padding: 3px 8px; border-radius: 999px; }
+.head-meta { display: flex; flex-wrap: wrap; gap: 14px; }
+.head-meta span { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-muted); }
+.head-meta .material-symbols-rounded { font-size: 16px; }
+.rating-box {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 12px 18px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
+  .material-symbols-rounded { color: var(--gold); font-size: 22px; font-variation-settings: 'FILL' 1; }
+  strong { font-family: var(--font-display); font-size: 22px; color: var(--text); }
+  small { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+}
+
+.service-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.service-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 600;
+  .material-symbols-rounded { font-size: 18px; }
+  small { color: var(--text-muted); font-weight: 500; }
+}
+
+.info-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+.info-line:last-child { border-bottom: none; }
+.info-line span { color: var(--text-muted); }
+.info-line strong { color: var(--text); }
+
+.commission-card { background: radial-gradient(280px 160px at 100% 0%, color-mix(in srgb, var(--success) 16%, transparent), transparent 70%), var(--surface); }
+.pending { font-family: var(--font-display); font-size: 2rem; color: var(--success); line-height: 1.15; margin-top: 4px; }
+
+@media (max-width: 700px) {
+  .head-body { flex-wrap: wrap; }
+  .rating-box { flex-direction: row; gap: 6px; width: 100%; justify-content: center; }
+}

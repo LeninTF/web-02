@@ -1,0 +1,42 @@
+.small { font-size: 12.5px; }
+
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 6px 0;
+  strong { font-size: 13.5px; color: var(--text); }
+  p { margin: 2px 0 0; }
+}
+
+.switch { position: relative; width: 46px; height: 26px; flex: 0 0 auto; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.switch span {
+  position: absolute; inset: 0; border-radius: 999px; background: var(--surface-3);
+  border: 1px solid var(--border-strong); cursor: pointer; transition: background 0.2s ease;
+}
+.switch span::before {
+  content: ''; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  top: 3px; left: 3px; background: var(--text-muted); transition: transform 0.2s ease, background 0.2s ease;
+}
+.switch input:checked + span { background: color-mix(in srgb, var(--gold) 30%, transparent); border-color: var(--gold); }
+.switch input:checked + span::before { transform: translateX(20px); background: var(--gold-strong); }
+
+.profile-card { background: radial-gradient(300px 160px at 50% 0%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%), var(--surface); }
+.profile-card .avatar-lg { margin: 0 auto 10px; display: grid; }
+.profile-card h3 { margin: 0; }
+.member-tag {
+  display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.07em; color: var(--violet); background: color-mix(in srgb, var(--violet) 14%, transparent);
+  padding: 4px 12px; border-radius: 999px;
+}
+
+.account-stat {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  &:last-child { border-bottom: none; }
+  span { font-size: 12.5px; color: var(--text-muted); }
+  strong { font-size: 14px; color: var(--text); text-align: right; }
+  .email { font-size: 12px; word-break: break-all; }
+}

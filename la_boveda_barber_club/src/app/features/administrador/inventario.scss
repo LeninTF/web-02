@@ -1,0 +1,35 @@
+.prod-cell { display: flex; align-items: center; gap: 10px; }
+.prod-ico { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--surface-2); color: var(--gold-strong); flex: 0 0 auto; }
+.prod-ico .material-symbols-rounded { font-size: 19px; }
+.cell-stack { display: flex; flex-direction: column; }
+.cell-stack strong { font-size: 12.5px; color: var(--text); }
+.cell-stack small { font-size: 11px; }
+
+.stock-cell { display: flex; align-items: baseline; gap: 3px; }
+.stock-cell strong { font-size: 14px; color: var(--text); }
+.stock-cell small { font-size: 10.5px; }
+.stock-cell.low strong { color: var(--warning); }
+.stock-cell.out strong { color: var(--danger); }
+
+.movements { display: flex; flex-direction: column; gap: 4px; max-height: 460px; overflow-y: auto; }
+.mov-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.mov-row:last-child { border-bottom: none; }
+.mov-ico { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; flex: 0 0 auto; }
+.mov-ico .material-symbols-rounded { font-size: 17px; }
+.mov-ico.in { color: var(--success); background: color-mix(in srgb, var(--success) 12%, transparent); }
+.mov-ico.out { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.mov-ico.adj { color: var(--info); background: color-mix(in srgb, var(--info) 12%, transparent); }
+.mov-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.mov-info strong { font-size: 12px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mov-info small { font-size: 10.5px; }
+.mov-meta { display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; }
+.mov-meta strong { font-size: 13px; }
+.mov-meta strong.pos { color: var(--success); }
+.mov-meta strong.neg { color: var(--danger); }
+.mov-meta small { font-size: 9.5px; }
+
+.mov-current { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; border-radius: 10px; background: var(--surface-2); margin-bottom: 14px; }
+.mov-current span { font-size: 12.5px; color: var(--text-muted); }
+.mov-current strong { font-size: 15px; color: var(--text); }
+.check-inline { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-soft); cursor: pointer; }
+.check-inline input { width: auto; }

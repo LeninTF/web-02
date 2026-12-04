@@ -1,0 +1,17 @@
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.filters .field { margin: 0; min-width: 170px; }
+.filters .field.grow { flex: 1; }
+.cell-stack { display: flex; flex-direction: column; }
+.cell-stack strong { font-size: 12.5px; color: var(--text); }
+.cell-stack small { font-size: 11px; }
+.user-cell { display: flex; align-items: center; gap: 10px; }
+
+.detail-head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.detail-info { flex: 1; min-width: 180px; }
+.detail-info h3 { margin: 0; font-size: 1.25rem; }
+.detail-info p { margin: 3px 0 10px; font-size: 12.5px; }
+.mini-stat { font-size: 11.5px; color: var(--text-muted); padding: 4px 9px; border-radius: 8px; background: var(--surface-2); }
+.mini-stat strong { color: var(--text); }
+
+.detail-block { padding-top: 16px; }
+.note { margin: 8px 0 0; font-size: 13px; color: var(--text-soft); background: var(--surface-2); padding: 10px 12px; border-radius: 9px; line-height: 1.5; }

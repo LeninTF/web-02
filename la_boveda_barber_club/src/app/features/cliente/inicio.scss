@@ -1,0 +1,131 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 32px;
+  border-radius: var(--radius-xl);
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, var(--border));
+  background:
+    radial-gradient(500px 260px at 100% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%),
+    linear-gradient(140deg, var(--surface), var(--surface-2));
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.hero-text h1 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  margin: 6px 0 8px;
+  color: var(--text);
+}
+.hero-sub { margin: 0; color: var(--text-soft); font-size: 14.5px; max-width: 460px; }
+
+.hero-visual {
+  flex: 0 0 auto;
+  width: 150px;
+  height: 150px;
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--gold) 16%, transparent), transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--gold-strong);
+  text-align: center;
+
+  .monogram { font-family: var(--font-display); font-size: 56px; line-height: 1; }
+  p { margin: 0; font-family: var(--font-display); font-size: 15px; }
+  span { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+}
+
+.small { font-size: 12.5px; }
+
+.booking { display: flex; gap: 18px; align-items: center; }
+.booking-date {
+  flex: 0 0 auto;
+  width: 66px;
+  height: 66px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-strong);
+  strong { font-family: var(--font-display); font-size: 26px; line-height: 1; }
+  span { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; }
+}
+.booking-info { flex: 1; }
+.booking-info h4 { margin: 0; font-size: 1.1rem; color: var(--text); }
+.booking-info p { margin: 6px 0 0; display: flex; align-items: center; gap: 5px; font-size: 12.5px; flex-wrap: wrap; }
+.booking-info .material-symbols-rounded { font-size: 16px; }
+.booking-info .price { font-size: 17px; margin-top: 8px; }
+
+.empty-inline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+  .material-symbols-rounded { font-size: 34px; color: var(--text-muted); }
+  div { flex: 1; }
+  strong { color: var(--text); }
+  p { margin: 2px 0 0; font-size: 13px; }
+}
+
+.mini-services { display: grid; gap: 8px; }
+.mini-service {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  color: var(--text);
+  transition: background 0.15s ease, border-color 0.15s ease;
+  text-decoration: none;
+  &:hover { background: var(--surface-2); border-color: var(--border); text-decoration: none; }
+  div { flex: 1; display: flex; flex-direction: column; }
+  strong { font-size: 13.5px; }
+  small { font-size: 11.5px; color: var(--text-muted); }
+  .arrow { color: var(--text-muted); }
+}
+.mini-icon {
+  width: 42px; height: 42px; border-radius: 11px; font-size: 22px;
+  display: grid; place-items: center;
+}
+
+.rewards-card {
+  background:
+    radial-gradient(320px 200px at 100% 0%, color-mix(in srgb, var(--violet) 18%, transparent), transparent 70%),
+    var(--surface);
+}
+.level-badge {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--violet); background: color-mix(in srgb, var(--violet) 14%, transparent);
+  padding: 4px 10px; border-radius: 999px;
+}
+.points { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; color: var(--text); line-height: 1.1; margin: 6px 0 2px; }
+.points small { font-size: 0.9rem; color: var(--text-muted); font-family: var(--font-body); }
+.progress { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin: 8px 0 14px; }
+.progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--gold)); }
+.benefits { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 7px; }
+.benefits li { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--text-soft); }
+.benefits .material-symbols-rounded { font-size: 17px; color: var(--success); }
+
+.notif-item { display: flex; gap: 10px; align-items: flex-start; }
+.notif-item .material-symbols-rounded { font-size: 20px; color: var(--gold-strong); }
+.notif-item strong { font-size: 13px; color: var(--text); }
+.notif-item p { margin: 2px 0 0; font-size: 12px; }
+
+.info-card .material-symbols-rounded { font-size: 17px; color: var(--gold-strong); }
+
+@media (max-width: 900px) {
+  .hero-visual { display: none; }
+}
+@media (max-width: 560px) {
+  .hero { padding: 22px 20px; }
+  .booking-info p { font-size: 11.5px; }
+}
