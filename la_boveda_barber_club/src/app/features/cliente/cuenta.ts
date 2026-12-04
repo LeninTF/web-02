@@ -106,20 +106,31 @@ import { fechaCorta, iniciales, numero, soles } from '../../shared/format';
 
         <aside class="stack">
           <section class="card profile-card">
-            <div class="card-body text-center">
-              <span class="avatar avatar-lg" [style.background]="c.avatarColor">{{ iniciales(c.nombre) }}</span>
+            <div class="card-body">
+              <div class="profile-top">
+                <span class="profile-monogram">B</span>
+                <span class="member-tag">{{ nivel() }}</span>
+              </div>
+              <span class="avatar avatar-lg profile-avatar" [style.background]="c.avatarColor">{{ iniciales(c.nombre) }}</span>
               <h3>{{ c.nombre }}</h3>
-              <p class="muted small">Miembro desde {{ fechaCorta(c.fechaRegistro) }}</p>
-              <span class="member-tag">{{ nivel() }}</span>
+              <p class="muted small">Miembro de La Bóveda desde {{ fechaCorta(c.fechaRegistro) }}</p>
             </div>
           </section>
 
           <section class="card">
-            <div class="card-body stack">
-              <div class="account-stat"><span>Visitas realizadas</span><strong>{{ stats().visitas }}</strong></div>
-              <div class="account-stat"><span>Consumo total</span><strong>{{ soles(stats().gasto) }}</strong></div>
-              <div class="account-stat"><span>Puntos Rewards</span><strong>{{ numero(puntos()) }}</strong></div>
-              <div class="account-stat"><span>Correo</span><strong class="email">{{ c.email }}</strong></div>
+            <div class="card-body">
+              <p class="eyebrow">Tu historia con la casa</p>
+              <p class="story-line">
+                Has disfrutado de <strong>{{ stats().visitas }} experiencias</strong> y has invertido
+                <strong>{{ soles(stats().gasto) }}</strong> en tu cuidado personal.
+              </p>
+              <p class="story-line">
+                Reúnes <strong>{{ numero(puntos()) }} puntos</strong> disponibles en Bóveda Rewards.
+              </p>
+              <div class="account-email">
+                <span>Correo de contacto</span>
+                <strong class="email">{{ c.email }}</strong>
+              </div>
             </div>
           </section>
 

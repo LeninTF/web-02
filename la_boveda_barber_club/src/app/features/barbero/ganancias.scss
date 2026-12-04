@@ -4,7 +4,7 @@
   padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px;
   span { color: var(--text-muted); }
   strong { color: var(--text); }
-  &.highlight { border-bottom: none; margin-top: 4px; padding: 12px; border-radius: 10px; background: color-mix(in srgb, var(--success) 10%, transparent); strong { color: var(--success); font-size: 16px; } }
+  &.highlight { border-bottom: none; margin-top: 4px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--gold) 12%, transparent); strong { color: var(--gold-strong); font-size: 16px; } }
   &:last-of-type { border-bottom: none; }
 }
 .rule-note { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; padding: 10px; border-radius: 10px; background: var(--surface-2); }
@@ -17,7 +17,7 @@
 .bd-info strong { font-size: 13px; color: var(--text); }
 .bd-info small { font-size: 11px; }
 .bd-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
-.bd-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--violet)); }
+.bd-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-strong), var(--gold)); }
 .bd-total { flex: 0 0 auto; font-size: 13px; color: var(--text); min-width: 80px; text-align: right; }
 
 @media (max-width: 560px) {

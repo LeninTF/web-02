@@ -13,7 +13,7 @@ import { fechaCorta, iniciales, numero, soles } from '../../shared/format';
   imports: [RouterLink, PageHeaderComponent, StatCardComponent, ChartComponent, BadgeComponent],
   styleUrl: './inicio.scss',
   template: `
-    <app-page-header titulo="Dashboard administrativo" subtitulo="Visión integral del rendimiento de La Bóveda Barber Club.">
+    <app-page-header titulo="El pulso de La Bóveda" subtitulo="Una lectura serena del movimiento de la casa.">
       <div class="chips">
         @for (p of periodos; track p.valor) {
           <button type="button" class="chip" [class.active]="periodo() === p.valor" (click)="periodo.set(p.valor)">{{ p.label }}</button>
@@ -32,14 +32,14 @@ import { fechaCorta, iniciales, numero, soles } from '../../shared/format';
     }
 
     <div class="grid grid-4">
-      <app-stat-card icon="payments" [value]="soles(ingresosPeriodo())" [sub]="rangoLabel()" label="Ingresos del periodo" accent="green" [trend]="tendencia()" />
-      <app-stat-card icon="calendar_month" [value]="citasPeriodo() + ''" sub="Reservas registradas" label="Citas" accent="gold" />
-      <app-stat-card icon="content_cut" [value]="completadas() + ''" sub="Atenciones finalizadas" label="Servicios completados" accent="blue" />
-      <app-stat-card icon="receipt_long" [value]="soles(ticketPromedio())" sub="Ticket promedio" label="Ticket promedio" accent="violet" />
-      <app-stat-card icon="group" [value]="clientesRegistrados() + ''" sub="Base de clientes" label="Clientes registrados" accent="violet" />
-      <app-stat-card icon="inventory_2" [value]="productosVendidos() + ''" sub="Unidades vendidas" label="Productos vendidos" accent="blue" />
-      <app-stat-card icon="warning" [value]="bajoStock().length + ''" sub="Requieren reposición" label="Productos bajo stock" accent="red" />
-      <app-stat-card icon="savings" [value]="soles(ingresosMes())" sub="Mes en curso" label="Ingresos del mes" accent="gold" />
+      <app-stat-card icon="payments" [value]="soles(ingresosPeriodo())" [sub]="'Generado durante ' + rangoLabel()" label="Ingresos" accent="green" [trend]="tendencia()" />
+      <app-stat-card icon="event_available" [value]="citasPeriodo() + ''" sub="Reservas que recibió la casa" label="Citas" accent="gold" />
+      <app-stat-card icon="content_cut" [value]="completadas() + ''" sub="Experiencias entregadas a los clientes" label="Servicios completados" accent="blue" />
+      <app-stat-card icon="receipt_long" [value]="soles(ticketPromedio())" sub="Valor medio de cada visita" label="Ticket promedio" accent="violet" />
+      <app-stat-card icon="group" [value]="clientesRegistrados() + ''" sub="Miembros que forman la comunidad" label="Clientes registrados" accent="violet" />
+      <app-stat-card icon="inventory_2" [value]="productosVendidos() + ''" sub="Productos que salieron de la vitrina" label="Productos vendidos" accent="blue" />
+      <app-stat-card icon="warning" [value]="bajoStock().length + ''" sub="Piezas que piden reposición pronto" label="Productos bajo stock" accent="red" />
+      <app-stat-card icon="savings" [value]="soles(ingresosMes())" sub="El ritmo del mes en curso" label="Ingresos del mes" accent="gold" />
     </div>
 
     <div class="split mt-24">

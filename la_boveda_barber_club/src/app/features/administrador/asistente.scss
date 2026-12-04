@@ -1,7 +1,7 @@
 .assistant-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: start; }
 .chat-card { display: flex; flex-direction: column; overflow: hidden; }
 .chat-head { border-bottom: 1px solid var(--border); }
-.bot-avatar { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold), var(--violet)); color: #fff; }
+.bot-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--gold), var(--gold-strong)); color: var(--on-gold); }
 .bot-avatar .material-symbols-rounded { font-size: 21px; }
 .online { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--success); }
 .online span { width: 7px; height: 7px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px color-mix(in srgb, var(--success) 20%, transparent); }
@@ -46,4 +46,10 @@
 @media (max-width: 980px) {
   .assistant-grid { grid-template-columns: 1fr; }
   .chat-body { height: 380px; }
+}
+@media (max-width: 560px) {
+  .chat-body { height: min(60vh, 360px); padding: 14px; }
+  .msg { max-width: 94%; }
+  .suggestions { padding: 10px 12px; }
+  .chat-input { padding: 10px 12px 12px; }
 }

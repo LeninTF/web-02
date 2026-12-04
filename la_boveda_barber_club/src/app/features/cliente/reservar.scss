@@ -47,8 +47,11 @@
   .price { font-size: 15px; }
 }
 .pick-icon {
-  width: 44px; height: 44px; border-radius: 11px;
-  display: grid; place-items: center; font-size: 23px; flex: 0 0 auto;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
+  color: var(--gold-strong) !important;
+  background: transparent !important;
+  display: grid; place-items: center; font-size: 22px; flex: 0 0 auto;
 }
 .pick-info { display: flex; flex-direction: column; line-height: 1.35; }
 .pick-info strong { font-size: 13.5px; color: var(--text); }
@@ -114,7 +117,10 @@
 
 .summary-side {
   position: sticky; top: calc(var(--header-h) + 16px);
-  .eyebrow { margin: 0 0 12px; }
+  background:
+    radial-gradient(320px 200px at 100% 0%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%),
+    var(--card-sheen);
+  .eyebrow { margin: 0 0 14px; }
 }
 .side-service { display: flex; align-items: center; gap: 11px; margin-bottom: 4px; }
 .side-service div { display: flex; flex-direction: column; }
@@ -157,8 +163,17 @@
   .stepper { grid-template-columns: repeat(2, 1fr); }
   .quick-days { grid-template-columns: repeat(3, 1fr); }
   .receipt-grid { grid-template-columns: repeat(2, 1fr); }
+  .booking-main .card-body { padding: 18px; }
+  .booking-actions { flex-wrap: wrap; }
+  .booking-actions .btn { flex: 1 1 auto; }
 }
 @media (max-width: 430px) {
   .quick-days { grid-template-columns: repeat(3, 1fr); }
   .step small { display: none; }
+  .receipt-grid { grid-template-columns: 1fr; }
+  .receipt-top { padding: 26px 20px 18px; }
+  .receipt-top .check { font-size: 46px; }
+  .receipt-grid { padding: 20px; }
+  .receipt-code { padding: 0 20px 16px; }
+  .receipt-actions { padding: 0 20px 24px; }
 }

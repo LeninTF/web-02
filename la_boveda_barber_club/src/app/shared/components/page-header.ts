@@ -38,6 +38,10 @@ import { Component, input } from '@angular/core';
         gap: 10px;
         align-items: center;
       }
+      @media (max-width: 560px) {
+        .page-header { align-items: flex-start; gap: 10px; margin-bottom: 18px; }
+        .actions { width: 100%; }
+      }
     `,
   ],
 })

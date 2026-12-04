@@ -22,10 +22,10 @@ import { iniciales, soles } from '../../shared/format';
       </app-page-header>
 
       <div class="grid grid-4">
-        <app-stat-card icon="today" [value]="citasHoy().length + ''" sub="Agendadas para hoy" label="Citas de hoy" accent="gold" />
-        <app-stat-card icon="pending_actions" [value]="pendientes() + ''" sub="Por confirmar" label="Pendientes" accent="red" />
-        <app-stat-card icon="content_cut" [value]="completadasHoy() + ''" sub="Atendidas hoy" label="Completadas" accent="blue" />
-        <app-stat-card icon="payments" [value]="soles(ingresosHoy())" sub="Generado hoy" label="Ingresos" accent="green" />
+        <app-stat-card icon="today" [value]="citasHoy().length + ''" sub="Experiencias reservadas para ti" label="Agenda de hoy" accent="gold" />
+        <app-stat-card icon="pending_actions" [value]="pendientes() + ''" sub="A la espera de tu confirmación" label="Por confirmar" accent="red" />
+        <app-stat-card icon="content_cut" [value]="completadasHoy() + ''" sub="Clientes que ya pasaron por tu silla" label="Completadas hoy" accent="blue" />
+        <app-stat-card icon="payments" [value]="soles(ingresosHoy())" sub="Lo que has generado en tu jornada" label="Ingresos de hoy" accent="green" />
       </div>
 
       <div class="split mt-24">
@@ -97,12 +97,12 @@ import { iniciales, soles } from '../../shared/format';
         <div class="stack">
           <section class="card">
             <div class="card-body">
-              <p class="eyebrow">Comisión</p>
+              <p class="eyebrow">Tu comisión</p>
               <div class="commission">{{ soles(comisionPendiente()) }}</div>
-              <p class="muted small">Comisión pendiente de liquidación · {{ b.comisionPct }}%</p>
+              <p class="muted small">Pendiente de liquidación · {{ b.comisionPct }}% de tu trabajo</p>
               <hr class="divider" />
-              <div class="mini-line"><span>Comisión de hoy</span><strong>{{ soles(comisionHoy()) }}</strong></div>
-              <div class="mini-line"><span>Servicios completados</span><strong>{{ completadasHoy() }}</strong></div>
+              <div class="mini-line"><span>Ganado hoy</span><strong>{{ soles(comisionHoy()) }}</strong></div>
+              <div class="mini-line"><span>Clientes atendidos</span><strong>{{ completadasHoy() }}</strong></div>
               <a routerLink="/barbero/ganancias" class="btn btn-outline btn-block mt-16">Ver ganancias</a>
             </div>
           </section>

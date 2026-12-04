@@ -5,16 +5,16 @@
 
 :root,
 :root[data-theme='hueso'] {
-  --bg: #f3ede3;
-  --bg-soft: #ece4d7;
-  --surface: #fffdf8;
-  --surface-2: #f7f1e8;
-  --surface-3: #efe7db;
-  --border: #e4d9c8;
-  --border-strong: #d3c4ad;
-  --text: #201b15;
-  --text-soft: #4f463b;
-  --text-muted: #8b7f6e;
+  --bg: #f4eee4;
+  --bg-soft: #ece3d5;
+  --surface: #fffcf7;
+  --surface-2: #f8f1e6;
+  --surface-3: #efe6d8;
+  --border: #e6dbca;
+  --border-strong: #d6c7b1;
+  --text: #211c15;
+  --text-soft: #4c4237;
+  --text-muted: #867a68;
   --gold: #b8863b;
   --gold-strong: #96692a;
   --gold-soft: #e9d6b4;
@@ -23,45 +23,49 @@
   --danger: #b4443c;
   --info: #3f6e94;
   --violet: #7a5a9e;
-  --on-gold: #201b15;
-  --shadow-sm: 0 1px 2px rgba(52, 40, 24, 0.06), 0 2px 6px rgba(52, 40, 24, 0.04);
-  --shadow-md: 0 6px 18px rgba(52, 40, 24, 0.1);
-  --shadow-lg: 0 18px 48px rgba(40, 30, 18, 0.18);
-  --overlay-line: rgba(184, 134, 59, 0.14);
+  --on-gold: #211c15;
+  --shadow-sm: 0 1px 2px rgba(52, 40, 24, 0.05), 0 6px 16px rgba(52, 40, 24, 0.05);
+  --shadow-md: 0 10px 26px rgba(52, 40, 24, 0.1);
+  --shadow-lg: 0 22px 54px rgba(40, 30, 18, 0.18);
+  --overlay-line: rgba(184, 134, 59, 0.13);
+  --card-sheen: linear-gradient(168deg, #fffefb 0%, #fffcf7 55%, #faf3e8 100%);
+  --card-line: rgba(184, 134, 59, 0.16);
 }
 
 :root[data-theme='oscuro'],
 :root.theme-dark {
-  --bg: #131009;
-  --bg-soft: #0e0c08;
-  --surface: #1d1913;
-  --surface-2: #25201a;
-  --surface-3: #2e2820;
-  --border: #372f24;
-  --border-strong: #4a3f30;
-  --text: #f4ecdf;
-  --text-soft: #d3c6b3;
-  --text-muted: #9c8d78;
-  --gold: #d8ab5f;
-  --gold-strong: #efc885;
-  --gold-soft: #4a3a22;
+  --bg: #0b0a08;
+  --bg-soft: #080706;
+  --surface: #14110d;
+  --surface-2: #1b1711;
+  --surface-3: #241f18;
+  --border: #2a241c;
+  --border-strong: #3b3327;
+  --text: #efe6d6;
+  --text-soft: #cdbfac;
+  --text-muted: #948673;
+  --gold: #c9a15b;
+  --gold-strong: #e3c084;
+  --gold-soft: #3a2f1d;
   --success: #5fa77a;
   --warning: #d3a04a;
   --danger: #d96b62;
   --info: #6b9cc4;
   --violet: #a684c9;
-  --on-gold: #1a140c;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 22px 55px rgba(0, 0, 0, 0.6);
-  --overlay-line: rgba(216, 171, 95, 0.16);
+  --on-gold: #17120b;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 26px 60px rgba(0, 0, 0, 0.62);
+  --overlay-line: rgba(216, 171, 95, 0.14);
+  --card-sheen: linear-gradient(168deg, #191510 0%, #14110d 55%, #100d09 100%);
+  --card-line: rgba(201, 161, 91, 0.14);
 }
 
 :root {
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
   --font-display: 'Playfair Display', 'Times New Roman', serif;
   --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --sidebar-w: 258px;
@@ -71,6 +75,8 @@
 * { box-sizing: border-box; }
 
 html, body { height: 100%; }
+
+img, svg, canvas { max-width: 100%; }
 
 body {
   margin: 0;
@@ -224,25 +230,35 @@ input[type='date'], input[type='time'] { color-scheme: light; }
 :root[data-theme='oscuro'] input[type='date'],
 :root[data-theme='oscuro'] input[type='time'] { color-scheme: dark; }
 
-/* ---------- Tarjetas ---------- */
+/* ---------- Tarjetas ----------
+   Cada tarjeta debe sentirse como una sección exclusiva del club:
+   superficies cálidas, bordes apenas visibles y espacio para respirar. */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  position: relative;
+  background: var(--card-sheen);
+  border: 1px solid var(--card-line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
 }
-.card-pad { padding: 20px; }
+.card-pad { padding: 24px; }
 .card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 10%, var(--border));
 }
-.card-head h2, .card-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.05rem; }
-.card-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); }
-.card-body { padding: 20px; }
+.card-head h2, .card-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.card-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--text-muted); letter-spacing: 0.01em; }
+.card-body { padding: 24px; }
 
 /* ---------- Grids ---------- */
 .grid { display: grid; gap: 16px; }
@@ -390,30 +406,52 @@ table.data .cell-strong { color: var(--text); font-weight: 600; }
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
+  gap: 9px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-strong);
+}
+.eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: color-mix(in srgb, var(--gold) 70%, transparent);
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 720px) {
   .form-grid { grid-template-columns: 1fr; }
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .card-head { flex-wrap: wrap; align-items: flex-start; padding: 18px 18px 14px; }
+  .card-body { padding: 18px; }
+  .card-pad { padding: 18px; }
   .hide-sm { display: none !important; }
-  table.data { min-width: 460px; }
+  table.data { min-width: 440px; }
   .toast-host { left: 16px; right: 16px; }
+}
+
+@media (max-width: 560px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .row-between { flex-wrap: wrap; }
+  .card-head { padding: 16px 16px 12px; gap: 10px; }
+  .card-body, .card-pad { padding: 16px; }
+}
+
+@media (max-width: 460px) {
+  .grid-4 { grid-template-columns: 1fr; }
+  table.data { min-width: 380px; }
 }
 
 @media (max-width: 430px) {
   body { font-size: 13.5px; }
   .btn { min-height: 42px; }
+  .chips { gap: 6px; }
+  .chip { padding: 6px 10px; font-size: 12px; }
 }

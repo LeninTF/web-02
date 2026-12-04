@@ -9,6 +9,7 @@
   top: 0;
   height: 100vh;
   width: var(--sidebar-w);
+  max-width: 86vw;
   flex: 0 0 var(--sidebar-w);
   display: flex;
   flex-direction: column;
@@ -132,13 +133,24 @@
 }
 
 .topbar-title {
+  flex: 1 1 auto;
+  min-width: 0;
   line-height: 1.15;
   .crumb { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
-  h2 { margin: 1px 0 0; font-family: var(--font-display); font-size: 19px; color: var(--text); }
+  h2 {
+    margin: 1px 0 0;
+    font-family: var(--font-display);
+    font-size: 19px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .topbar-actions {
   margin-left: auto;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -328,12 +340,24 @@
   .topbar-title h2 { font-size: 16px; }
   .demo-switch span.material-symbols-rounded { display: none; }
   .demo-switch { padding-left: 4px; }
+  .demo-switch select { max-width: 96px; }
   .only-desktop { display: none !important; }
   .content { padding: 16px; }
-  .notif-pop { position: fixed; top: 70px; right: 12px; left: 12px; width: auto; }
+  .notif-pop { position: fixed; top: calc(var(--header-h) + 8px); right: 12px; left: 12px; width: auto; }
+}
+
+@media (max-width: 560px) {
+  .topbar { padding: 0 10px; gap: 6px; }
+  .topbar-title h2 { font-size: 15px; }
+  .demo-switch select { max-width: 76px; font-size: 11px; padding: 0 4px; }
+  .user-pop { position: fixed; top: calc(var(--header-h) + 6px); right: 10px; width: min(250px, calc(100vw - 20px)); }
 }
 
 @media (max-width: 430px) {
+  .app-shell { --header-h: 60px; }
+  .content { padding: 12px; }
+  .icon-btn { width: 34px; height: 34px; }
   .user-btn { padding: 3px; }
   .topbar-actions { gap: 2px; }
+  .demo-switch select { max-width: 62px; }
 }

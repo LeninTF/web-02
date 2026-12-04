@@ -25,12 +25,12 @@ import { soles } from '../../shared/format';
 
     <div class="services">
       @for (s of filtrados(); track s.id) {
-        <article class="service">
-          <div class="service-banner" [style.background]="'linear-gradient(140deg,' + s.color + '26, transparent)'">
-            <span class="material-symbols-rounded" [style.color]="s.color">{{ s.icono }}</span>
-            <span class="cat" [style.color]="s.color">{{ s.categoria }}</span>
-          </div>
+        <article class="service card">
           <div class="service-body">
+            <div class="service-top">
+              <span class="service-icon material-symbols-rounded">{{ s.icono }}</span>
+              <span class="cat">{{ s.categoria }}</span>
+            </div>
             <h3>{{ s.nombre }}</h3>
             <p>{{ s.descripcion }}</p>
             <div class="meta">

@@ -32,7 +32,8 @@
 .note .material-symbols-rounded { font-size: 16px; }
 .actions { margin-top: 12px; gap: 8px; }
 
-.week { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+.week-day { scroll-snap-align: start; }
 .week-day { min-width: 150px; overflow: hidden; }
 .week-day.today { border-color: var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 20%, transparent); }
 .week-head {
@@ -59,4 +60,13 @@
   .timeline-time { flex-basis: 46px; }
   .toolbar { gap: 10px; }
   .current-date { font-size: 12px; }
+  .week { grid-template-columns: repeat(7, minmax(136px, 1fr)); }
+  .week-day { min-width: 136px; }
+}
+@media (max-width: 560px) {
+  .timeline-row { gap: 8px; }
+  .timeline-time { flex-basis: 40px; }
+  .timeline-time strong { font-size: 12.5px; }
+  .timeline-card { padding: 12px; }
+  .actions .btn { flex: 1 1 auto; }
 }

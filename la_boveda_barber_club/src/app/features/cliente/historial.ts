@@ -18,12 +18,33 @@ import { fechaCorta, soles } from '../../shared/format';
       </a>
     </app-page-header>
 
-    <div class="grid grid-4 mb-24">
-      <div class="mini-stat card"><div class="card-body"><small>Total</small><strong>{{ todas().length }}</strong></div></div>
-      <div class="mini-stat card"><div class="card-body"><small>Próximas</small><strong>{{ contar('confirmada') + contar('pendiente') }}</strong></div></div>
-      <div class="mini-stat card"><div class="card-body"><small>Completadas</small><strong>{{ contar('completada') }}</strong></div></div>
-      <div class="mini-stat card"><div class="card-body"><small>Canceladas</small><strong>{{ contar('cancelada') }}</strong></div></div>
-    </div>
+    <section class="journey card mb-16">
+      <div class="card-body">
+        <div class="journey-copy">
+          <p class="eyebrow">Tu trayectoria</p>
+          <p class="journey-lead">
+            Has vivido <strong>{{ contar('completada') }} experiencias</strong> en La Bóveda.
+          </p>
+          <p class="muted small">
+            {{ todas().length }} reservas forman parte de tu historia con nosotros.
+          </p>
+        </div>
+        <div class="journey-stats">
+          <div class="journey-item">
+            <strong>{{ contar('completada') }}</strong>
+            <span>experiencias vividas</span>
+          </div>
+          <div class="journey-item">
+            <strong>{{ contar('confirmada') + contar('pendiente') }}</strong>
+            <span>visitas por venir</span>
+          </div>
+          <div class="journey-item">
+            <strong>{{ contar('cancelada') }}</strong>
+            <span>reservas en pausa</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="card mb-16">
       <div class="card-body">
@@ -100,15 +121,38 @@ import { fechaCorta, soles } from '../../shared/format';
   `,
   styles: [
     `
-      .mini-stat small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-muted); }
-      .mini-stat strong { font-family: var(--font-display); font-size: 1.7rem; color: var(--text); }
+      .journey .card-body {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .journey-copy { flex: 1 1 320px; }
+      .journey-lead {
+        margin: 10px 0 4px;
+        font-family: var(--font-display);
+        font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+        font-weight: 500;
+        line-height: 1.3;
+        color: var(--text);
+      }
+      .journey-lead strong { color: var(--gold-strong); }
+      .journey-stats { display: flex; flex-wrap: wrap; gap: 40px; }
+      .journey-item { display: flex; flex-direction: column; gap: 3px; }
+      .journey-item strong { font-family: var(--font-display); font-size: 1.7rem; font-weight: 500; color: var(--text); line-height: 1; }
+      .journey-item span { font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); max-width: 12ch; }
+      .small { font-size: 12.5px; }
       .filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
       .dates { display: flex; gap: 12px; align-items: flex-end; }
       .dates .field { margin-bottom: 0; }
       .dates input { min-height: 38px; }
       .date-cell { display: flex; flex-direction: column; line-height: 1.3; }
       .date-cell small { font-size: 11px; }
-      @media (max-width: 620px) { .dates { flex-wrap: wrap; } }
+      @media (max-width: 620px) {
+        .dates { flex-wrap: wrap; }
+        .journey-stats { gap: 26px; }
+      }
     `,
   ],
 })

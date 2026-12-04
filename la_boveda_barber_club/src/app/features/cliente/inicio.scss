@@ -42,6 +42,234 @@
 
 .small { font-size: 12.5px; }
 
+/* ---------- Banda de membresía ---------- */
+.membership-band {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: stretch;
+  gap: 28px;
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  border: 1px solid color-mix(in srgb, var(--gold) 20%, var(--border));
+  background:
+    radial-gradient(520px 280px at 100% 0%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 68%),
+    var(--card-sheen);
+  box-shadow: var(--shadow-sm);
+}
+.membership-copy { display: flex; flex-direction: column; justify-content: center; }
+.membership-copy h2 {
+  margin: 10px 0 10px;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 500;
+  color: var(--text);
+  span { color: var(--gold-strong); font-style: italic; }
+}
+.membership-line {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-soft);
+  strong { color: var(--text); font-weight: 600; }
+}
+.membership-next {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  .material-symbols-rounded { font-size: 18px; color: var(--gold-strong); }
+  strong { color: var(--gold-strong); font-weight: 700; }
+}
+
+.membership-pass {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 190px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  background:
+    radial-gradient(280px 160px at 100% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%),
+    linear-gradient(150deg, #201a12, #100d09);
+  box-shadow: var(--shadow-md);
+  color: #f4ecdf;
+}
+.pass-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.pass-monogram {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--gold-strong);
+}
+.pass-level {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-strong);
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.pass-name {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #f4ecdf;
+}
+.pass-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(244, 236, 223, 0.14);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 236, 223, 0.62);
+}
+
+/* ---------- Destacados experienciales ---------- */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.highlight {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--card-line);
+  background: var(--card-sheen);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent 72%);
+    opacity: 0.55;
+  }
+}
+.highlight-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.highlight-icon {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  color: var(--gold-strong);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+}
+.highlight-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.highlight-lead {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.15;
+}
+.highlight-value {
+  margin: 16px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.6vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+
+  small {
+    margin-left: 7px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+}
+.highlight-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 0;
+}
+.fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-soft);
+
+  .material-symbols-rounded { font-size: 15px; color: var(--gold-strong); }
+}
+.highlight-meta {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+
+  .material-symbols-rounded {
+    font-size: 15px;
+    color: var(--gold-strong);
+    vertical-align: -3px;
+    margin-right: 4px;
+  }
+  strong { color: var(--text); font-weight: 600; }
+}
+.highlight-progress {
+  height: 4px;
+  margin: 14px 0 0;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold-strong), var(--gold));
+  }
+}
+
+/* La recompensa es el indicador clave del trío: se destaca. */
+.highlight--rewards {
+  border-color: color-mix(in srgb, var(--gold) 34%, var(--border));
+  background:
+    radial-gradient(240px 160px at 100% 0%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 70%),
+    var(--card-sheen);
+  box-shadow: var(--shadow-md);
+
+  &::before { opacity: 1; }
+  .highlight-value { color: var(--gold-strong); }
+}
+
 .booking { display: flex; gap: 18px; align-items: center; }
 .booking-date {
   flex: 0 0 auto;
@@ -93,27 +321,45 @@
   .arrow { color: var(--text-muted); }
 }
 .mini-icon {
-  width: 42px; height: 42px; border-radius: 11px; font-size: 22px;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
+  color: var(--gold-strong) !important;
+  background: transparent !important;
+  font-size: 21px;
   display: grid; place-items: center;
 }
 
 .rewards-card {
   background:
-    radial-gradient(320px 200px at 100% 0%, color-mix(in srgb, var(--violet) 18%, transparent), transparent 70%),
-    var(--surface);
+    radial-gradient(340px 200px at 100% 0%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%),
+    var(--card-sheen);
 }
 .level-badge {
-  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
-  color: var(--violet); background: color-mix(in srgb, var(--violet) 14%, transparent);
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--gold-strong); background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
   padding: 4px 10px; border-radius: 999px;
 }
-.points { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; color: var(--text); line-height: 1.1; margin: 6px 0 2px; }
-.points small { font-size: 0.9rem; color: var(--text-muted); font-family: var(--font-body); }
-.progress { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin: 8px 0 14px; }
-.progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--violet), var(--gold)); }
+.rewards-message {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+  strong { color: var(--gold-strong); font-weight: 700; }
+}
+.rewards-balance {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--text);
+  small { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-left: 4px; }
+}
+.progress { height: 5px; border-radius: 999px; background: var(--surface-3); overflow: hidden; margin: 14px 0 16px; }
+.progress span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-strong), var(--gold)); }
 .benefits { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 7px; }
 .benefits li { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--text-soft); }
-.benefits .material-symbols-rounded { font-size: 17px; color: var(--success); }
+.benefits .material-symbols-rounded { font-size: 16px; color: var(--gold-strong); }
 
 .notif-item { display: flex; gap: 10px; align-items: flex-start; }
 .notif-item .material-symbols-rounded { font-size: 20px; color: var(--gold-strong); }
@@ -124,8 +370,17 @@
 
 @media (max-width: 900px) {
   .hero-visual { display: none; }
+  .membership-band { grid-template-columns: 1fr; gap: 22px; }
+  .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .highlights .highlight:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-  .hero { padding: 22px 20px; }
+  .hero { padding: 22px 18px; gap: 18px; }
+  .membership-band { padding: 24px 18px; }
+  .membership-pass { min-height: 0; }
+  .highlights { grid-template-columns: 1fr; gap: 12px; }
+  .highlights .highlight:last-child { grid-column: auto; }
+  .highlight { padding: 18px; }
+  .highlight-value { font-size: 2rem; }
   .booking-info p { font-size: 11.5px; }
 }

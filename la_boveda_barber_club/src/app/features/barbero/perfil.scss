@@ -1,5 +1,5 @@
-.small { font-size: 12.5px; }
-.profile-head { background: radial-gradient(420px 220px at 100% 0%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%), var(--surface); }
+﻿.small { font-size: 12.5px; }
+.profile-head { background: radial-gradient(420px 220px at 100% 0%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 70%), var(--card-sheen); }
 .head-body { display: flex; align-items: center; gap: 18px; }
 .head-info { flex: 1; min-width: 0; }
 .head-info h2 { margin: 0; font-size: 1.5rem; color: var(--text); }
@@ -30,8 +30,8 @@
 .info-line span { color: var(--text-muted); }
 .info-line strong { color: var(--text); }
 
-.commission-card { background: radial-gradient(280px 160px at 100% 0%, color-mix(in srgb, var(--success) 16%, transparent), transparent 70%), var(--surface); }
-.pending { font-family: var(--font-display); font-size: 2rem; color: var(--success); line-height: 1.15; margin-top: 4px; }
+.commission-card { background: radial-gradient(280px 160px at 100% 0%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%), var(--card-sheen); }
+.pending { font-family: var(--font-display); font-size: 2rem; color: var(--gold-strong); line-height: 1.15; margin-top: 6px; }
 
 @media (max-width: 700px) {
   .head-body { flex-wrap: wrap; }

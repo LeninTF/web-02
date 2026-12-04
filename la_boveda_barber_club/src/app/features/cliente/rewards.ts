@@ -16,18 +16,21 @@ import { fechaCorta, numero } from '../../shared/format';
       <section class="rewards-hero">
         <div class="hero-left">
           <p class="eyebrow">Programa de fidelización</p>
-          <div class="big-points">{{ numero(puntos()) }} <small>puntos</small></div>
-          <p class="level-line">Nivel actual <strong>{{ nivel().nombre }}</strong></p>
+          <p class="level-line">Tu distinción actual es <strong>{{ nivel().nombre }}</strong></p>
           @if (siguiente(); as sig) {
-            <p class="muted small">Te faltan {{ sig.minPuntos - puntos() }} pts para alcanzar {{ sig.nombre }}.</p>
+            <p class="hero-message">
+              Te encuentras a solo <strong>{{ sig.minPuntos - puntos() }} puntos</strong> de alcanzar
+              {{ sig.nombre }} Member.
+            </p>
             <div class="progress"><span [style.width.%]="progreso()"></span></div>
           } @else {
-            <p class="muted small">Estás en el nivel máximo. ¡Disfruta todos los beneficios Black!</p>
+            <p class="hero-message">Disfrutas ya de la distinción más alta de La Bóveda.</p>
             <div class="progress"><span style="width:100%"></span></div>
           }
+          <p class="points-balance">{{ numero(puntos()) }} <small>puntos disponibles en tu cuenta</small></p>
         </div>
         <div class="hero-card">
-          <span class="material-symbols-rounded">loyalty</span>
+          <span class="material-symbols-rounded">workspace_premium</span>
           <strong>{{ c.nombre }}</strong>
           <span class="card-level">{{ nivel().nombre }}</span>
           <small>Miembro La Bóveda</small>
@@ -40,9 +43,9 @@ import { fechaCorta, numero } from '../../shared/format';
             <div class="card-body">
               <div class="row-between">
                 <h3>{{ n.nombre }}</h3>
-                @if (n.nombre === nivel().nombre) { <span class="tag">Actual</span> }
+                @if (n.nombre === nivel().nombre) { <span class="tag">Tu nivel</span> }
               </div>
-              <p class="muted small">Desde {{ n.minPuntos }} puntos</p>
+              <p class="muted small">Se accede desde {{ n.minPuntos }} puntos</p>
               <ul>
                 @for (b of n.beneficios; track b) {
                   <li><span class="material-symbols-rounded">check</span>{{ b }}</li>
@@ -53,19 +56,21 @@ import { fechaCorta, numero } from '../../shared/format';
         }
       </div>
 
-      <app-page-header titulo="Recompensas disponibles" subtitulo="Canjea tus puntos por estos beneficios." class="section-head" />
+      <app-page-header titulo="Recompensas disponibles" subtitulo="Canjea tus puntos por beneficios pensados para ti." class="section-head" />
 
       <div class="grid grid-4">
         @for (r of recompensas(); track r.id) {
           <div class="reward card">
-            <div class="reward-icon"><span class="material-symbols-rounded">{{ r.icono }}</span></div>
             <div class="card-body">
+              <div class="reward-head">
+                <span class="reward-icon material-symbols-rounded">{{ r.icono }}</span>
+                <span class="cost">{{ r.costoPuntos }} puntos</span>
+              </div>
               <h4>{{ r.nombre }}</h4>
               <p class="muted">{{ r.descripcion }}</p>
-              <div class="row-between reward-foot">
-                <span class="cost">{{ r.costoPuntos }} pts</span>
-                <button type="button" class="btn btn-primary btn-sm" [disabled]="puntos() < r.costoPuntos" (click)="canjear(r.id, r.nombre, r.costoPuntos)">
-                  {{ puntos() < r.costoPuntos ? 'Insuficiente' : 'Canjear' }}
+              <div class="reward-foot">
+                <button type="button" class="btn btn-primary btn-sm btn-block" [disabled]="puntos() < r.costoPuntos" (click)="canjear(r.id, r.nombre, r.costoPuntos)">
+                  {{ puntos() < r.costoPuntos ? 'Aún no disponible' : 'Canjear experiencia' }}
                 </button>
               </div>
             </div>
@@ -75,8 +80,8 @@ import { fechaCorta, numero } from '../../shared/format';
 
       <section class="card mt-24">
         <div class="card-head">
-          <div><h3>Historial de movimientos</h3><p>Acumulaciones y canjes de puntos</p></div>
-          <span class="muted small">{{ movimientos().length }} movimientos</span>
+          <div><h3>Tu camino en el club</h3><p>Cada visita y cada canje quedan en tu historia.</p></div>
+          <span class="muted small">{{ movimientos().length }} momentos</span>
         </div>
         <div class="table-wrap">
           <table class="data">

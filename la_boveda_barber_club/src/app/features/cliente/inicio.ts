@@ -3,12 +3,11 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { DataService } from '../../core/services/data.service';
 import { BadgeComponent } from '../../shared/components/badge';
-import { StatCardComponent } from '../../shared/components/stat-card';
-import { fechaCorta, iniciales, soles } from '../../shared/format';
+import { fechaCorta, iniciales, numero, soles } from '../../shared/format';
 
 @Component({
   selector: 'app-cliente-inicio',
-  imports: [RouterLink, StatCardComponent, BadgeComponent],
+  imports: [RouterLink, BadgeComponent],
   styleUrl: './inicio.scss',
   template: `
     @if (cliente(); as c) {
@@ -33,11 +32,81 @@ import { fechaCorta, iniciales, soles } from '../../shared/format';
         </div>
       </section>
 
-      <div class="grid grid-4 mt-24">
-        <app-stat-card icon="event" [value]="proxima() ? fechaCorta(proxima()!.fecha) : 'Sin citas'" [sub]="proxima() ? proxima()!.hora + ' · ' + servicioNombre(proxima()!.servicioId) : 'Reserva tu próxima visita'" label="Próxima cita" accent="gold" />
-        <app-stat-card icon="loyalty" [value]="puntos() + ' pts'" [sub]="'Nivel ' + nivel().nombre" label="Bóveda Rewards" accent="violet" />
-        <app-stat-card icon="content_cut" [value]="stats().visitas + ''" sub="Atenciones realizadas" label="Visitas" accent="blue" />
-        <app-stat-card icon="savings" [value]="soles(stats().gasto)" sub="Consumo acumulado" label="Gasto total" accent="green" />
+      <section class="membership-band mt-24">
+        <div class="membership-copy">
+          <p class="eyebrow">Tu membresía</p>
+          <h2>{{ nivel().nombre }} <span>Member</span></h2>
+          <p class="membership-line">
+            Has disfrutado de <strong>{{ stats().visitas }} experiencias</strong> en La Bóveda y has
+            invertido <strong>{{ soles(stats().gasto) }}</strong> en tu cuidado personal premium.
+          </p>
+          @if (siguiente(); as sig) {
+            <p class="membership-next">
+              <span class="material-symbols-rounded">loyalty</span>
+              Estás a solo <strong>{{ sig.minPuntos - puntos() }} puntos</strong> de alcanzar
+              {{ sig.nombre }} Member.
+            </p>
+          } @else {
+            <p class="membership-next">
+              <span class="material-symbols-rounded">workspace_premium</span>
+              Has alcanzado la distinción máxima de la casa.
+            </p>
+          }
+        </div>
+        <div class="membership-pass">
+          <div class="pass-top">
+            <span class="pass-monogram">B</span>
+            <span class="pass-level">{{ nivel().nombre }}</span>
+          </div>
+          <p class="pass-name">{{ c.nombre }}</p>
+          <div class="pass-foot">
+            <span>Miembro La Bóveda</span>
+            <span>{{ numero(stats().visitas) }} experiencias</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="highlights mt-24">
+        <article class="highlight">
+          <div class="highlight-head">
+            <span class="highlight-icon material-symbols-rounded">event</span>
+            <span class="highlight-kicker">Próxima experiencia</span>
+          </div>
+          @if (proxima(); as p) {
+            <p class="highlight-lead">{{ servicioNombre(p.servicioId) }}</p>
+            <div class="highlight-facts">
+              <span class="fact"><span class="material-symbols-rounded">calendar_today</span>{{ fechaCorta(p.fecha) }}</span>
+              <span class="fact"><span class="material-symbols-rounded">schedule</span>{{ p.hora }}</span>
+            </div>
+            <p class="highlight-meta"><span class="material-symbols-rounded">person</span>{{ barberoNombre(p.barberoId) }}</p>
+          } @else {
+            <p class="highlight-lead">Tu próxima visita te espera</p>
+            <p class="highlight-meta">Agenda una experiencia cuando lo desees.</p>
+          }
+        </article>
+
+        <article class="highlight highlight--rewards">
+          <div class="highlight-head">
+            <span class="highlight-icon material-symbols-rounded">loyalty</span>
+            <span class="highlight-kicker">Bóveda Rewards</span>
+          </div>
+          <p class="highlight-value">{{ numero(puntos()) }}<small>puntos</small></p>
+          @if (siguiente(); as sig) {
+            <div class="highlight-progress"><span [style.width.%]="progreso()"></span></div>
+            <p class="highlight-meta">A <strong>{{ sig.minPuntos - puntos() }} puntos</strong> de {{ sig.nombre }}</p>
+          } @else {
+            <p class="highlight-meta">Disfrutas de la distinción máxima alcanzada</p>
+          }
+        </article>
+
+        <article class="highlight">
+          <div class="highlight-head">
+            <span class="highlight-icon material-symbols-rounded">spa</span>
+            <span class="highlight-kicker">Tu cuidado personal</span>
+          </div>
+          <p class="highlight-value">{{ soles(stats().gasto) }}</p>
+          <p class="highlight-meta">Invertidos en ti a lo largo de <strong>{{ numero(stats().visitas) }} experiencias</strong>.</p>
+        </article>
       </div>
 
       <div class="split mt-24">
@@ -143,14 +212,17 @@ import { fechaCorta, iniciales, soles } from '../../shared/format';
                 <p class="eyebrow">Bóveda Rewards</p>
                 <span class="level-badge">{{ nivel().nombre }}</span>
               </div>
-              <div class="points">{{ puntos() }} <small>pts</small></div>
               @if (siguiente(); as sig) {
-                <p class="muted small">Te faltan <strong>{{ sig.minPuntos - puntos() }} pts</strong> para {{ sig.nombre }}.</p>
+                <p class="rewards-message">
+                  Te encuentras a solo <strong>{{ sig.minPuntos - puntos() }} puntos</strong> de
+                  alcanzar {{ sig.nombre }} Member.
+                </p>
                 <div class="progress"><span [style.width.%]="progreso()"></span></div>
               } @else {
-                <p class="muted small">¡Has alcanzado el nivel máximo Black!</p>
+                <p class="rewards-message">Disfrutas ya de la distinción más alta de La Bóveda.</p>
                 <div class="progress"><span style="width:100%"></span></div>
               }
+              <p class="rewards-balance">{{ puntos() }} <small>puntos disponibles</small></p>
               <ul class="benefits">
                 @for (b of nivel().beneficios; track b) {
                   <li><span class="material-symbols-rounded">check_circle</span>{{ b }}</li>
@@ -161,7 +233,7 @@ import { fechaCorta, iniciales, soles } from '../../shared/format';
           </section>
 
           <section class="card">
-            <div class="card-head"><h3>Notificaciones</h3></div>
+            <div class="card-head"><h3>Avisos de la casa</h3></div>
             <div class="card-body stack">
               @for (n of notificaciones(); track n.id) {
                 <div class="notif-item">
@@ -172,7 +244,7 @@ import { fechaCorta, iniciales, soles } from '../../shared/format';
                   </div>
                 </div>
               } @empty {
-                <p class="muted">Sin notificaciones por ahora.</p>
+                <p class="muted">La casa no tiene avisos para ti por ahora.</p>
               }
             </div>
           </section>
@@ -204,6 +276,7 @@ export class ClienteInicioComponent {
   readonly soles = soles;
   readonly fechaCorta = fechaCorta;
   readonly iniciales = iniciales;
+  readonly numero = numero;
 
   readonly clienteId = computed(() => this.auth.usuario()?.clienteId ?? 'c1');
   readonly cliente = computed(() => this.data.clientePorId(this.clienteId()));

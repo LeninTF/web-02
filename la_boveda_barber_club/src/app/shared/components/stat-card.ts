@@ -5,8 +5,10 @@ import { Component, input } from '@angular/core';
   styleUrl: './stat-card.scss',
   template: `
     <div class="stat" [class]="'accent-' + accent()">
+      <span class="stat-rule"></span>
       <div class="stat-head">
         <span class="stat-icon material-symbols-rounded">{{ icon() }}</span>
+        <span class="stat-label">{{ label() }}</span>
         @if (trend()) {
           <span class="stat-trend" [class.down]="trend()!.startsWith('-')">
             <span class="material-symbols-rounded">{{ trend()!.startsWith('-') ? 'south_east' : 'north_east' }}</span>
@@ -15,7 +17,6 @@ import { Component, input } from '@angular/core';
         }
       </div>
       <div class="stat-value">{{ value() }}</div>
-      <div class="stat-label">{{ label() }}</div>
       @if (sub()) {
         <div class="stat-sub">{{ sub() }}</div>
       }

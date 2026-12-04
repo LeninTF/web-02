@@ -76,12 +76,12 @@
 .sum-line strong { color: var(--text); }
 .sum-line.total strong { font-size: 22px; }
 .commission-box {
-  display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px;
-  border-radius: 10px; background: color-mix(in srgb, var(--success) 10%, transparent);
-  .material-symbols-rounded { color: var(--success); font-size: 22px; }
+  display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px;
+  border-radius: 12px; background: color-mix(in srgb, var(--gold) 12%, transparent);
+  .material-symbols-rounded { color: var(--gold-strong); font-size: 22px; }
   div { display: flex; flex-direction: column; }
   small { font-size: 11px; color: var(--text-muted); }
-  strong { font-size: 15px; color: var(--success); }
+  strong { font-size: 15px; color: var(--gold-strong); }
 }
 
 .success { max-width: 640px; margin: 0 auto; }
@@ -102,4 +102,10 @@
 @media (max-width: 620px) {
   .mode-tabs { grid-template-columns: 1fr; }
   .success-grid { grid-template-columns: 1fr 1fr; }
+  .sum-service { flex-wrap: wrap; }
+  .line { flex-wrap: wrap; }
+}
+@media (max-width: 430px) {
+  .success-grid { grid-template-columns: 1fr; }
+  .selected-cita { flex-wrap: wrap; }
 }

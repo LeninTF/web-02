@@ -28,14 +28,14 @@ interface DemoRol {
           <p class="eyebrow">Barber Club · Ica, Perú</p>
           <h1>La Bóveda</h1>
           <p class="tagline">
-            La plataforma integral que centraliza reservas, atenciones, ventas y fidelización
-            en una sola experiencia.
+            Un club privado donde cada visita se convierte en una experiencia. Reservas,
+            cuidado personal y membresías en un mismo lugar.
           </p>
           <div class="feature-list">
-            <span><span class="material-symbols-rounded">event_available</span> Reservas en tiempo real</span>
-            <span><span class="material-symbols-rounded">point_of_sale</span> Ventas e inventario</span>
-            <span><span class="material-symbols-rounded">insights</span> Reportes y analítica</span>
-            <span><span class="material-symbols-rounded">loyalty</span> Bóveda Rewards</span>
+            <span><span class="material-symbols-rounded">event_available</span> Reservas con atención personal</span>
+            <span><span class="material-symbols-rounded">content_cut</span> Rituales de barbería</span>
+            <span><span class="material-symbols-rounded">workspace_premium</span> Membresías y recompensas</span>
+            <span><span class="material-symbols-rounded">diamond</span> Una comunidad exclusiva</span>
           </div>
         </div>
         <p class="brand-foot">Prototipo frontend · Datos simulados · Angular</p>
