@@ -96,11 +96,7 @@ const NAV: Record<Rol, NavGroup[]> = {
 
         <aside class="sidebar">
           <div class="brand">
-            <span class="monogram">B</span>
-            <div class="brand-text">
-              <strong>La Bóveda</strong>
-              <small>Barber Club</small>
-            </div>
+            <div class="brand-logo" role="img" aria-label="La Bóveda Barber Club"></div>
           </div>
 
           <div class="role-pill">
