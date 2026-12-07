@@ -85,6 +85,15 @@
 }
 
 .horarios-head { margin: 18px 0 10px; font-size: 13px; }
+.slot-group { margin-bottom: 14px; }
+.slot-group:last-child { margin-bottom: 0; }
+.slot-group-head {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 8px; color: var(--text-soft);
+  .material-symbols-rounded { font-size: 18px; color: var(--gold); }
+  strong { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  small { margin-left: auto; font-size: 11px; color: var(--text-muted); }
+}
 .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
 .slot {
   display: flex; flex-direction: column; align-items: center; gap: 1px;

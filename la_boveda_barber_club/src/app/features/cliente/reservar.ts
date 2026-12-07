@@ -6,11 +6,18 @@ import { DataService } from '../../core/services/data.service';
 import { ToastService } from '../../core/services/toast.service';
 import { isoDate } from '../../data/mock-data';
 import { PageHeaderComponent } from '../../shared/components/page-header';
-import { fechaCorta, fechaConDia, iniciales, soles } from '../../shared/format';
+import { fechaCorta, fechaConDia, hora12, iniciales, soles } from '../../shared/format';
 
 interface OpcionHorario {
   hora: string;
   barberoId: string;
+}
+
+interface GrupoHorario {
+  id: string;
+  titulo: string;
+  icono: string;
+  slots: OpcionHorario[];
 }
 
 interface DiaRapido {
@@ -38,7 +45,7 @@ interface DiaRapido {
           <div><small>Servicio</small><strong>{{ servicioNombre(c.servicioId) }}</strong></div>
           <div><small>Barbero</small><strong>{{ barberoNombre(c.barberoId) }}</strong></div>
           <div><small>Fecha</small><strong>{{ fechaConDia(c.fecha) }}</strong></div>
-          <div><small>Hora</small><strong>{{ c.hora }}</strong></div>
+          <div><small>Hora</small><strong>{{ hora12(c.hora) }}</strong></div>
           <div><small>Duración</small><strong>{{ c.duracionMin }} min</strong></div>
           <div><small>Total</small><strong class="price">{{ soles(c.precio) }}</strong></div>
         </div>
@@ -128,21 +135,32 @@ interface DiaRapido {
                   <strong>Horarios disponibles</strong>
                   <span class="muted small">{{ fechaConDia(fecha()) }}</span>
                 </div>
-                <div class="slots">
-                  @for (o of horarios(); track o.hora) {
-                    <button type="button" class="slot" [class.active]="hora() === o.hora" (click)="elegirHora(o)">
-                      {{ o.hora }}
-                      @if (barberoId() === 'any') {
-                        <small>{{ barberoNombre(o.barberoId).split(' ')[0] }}</small>
-                      }
-                    </button>
-                  } @empty {
-                    <div class="no-slots">
-                      <span class="material-symbols-rounded">event_busy</span>
-                      <p>No hay horarios disponibles para esta fecha. Prueba otro día o servicio.</p>
+                @if (gruposHorarios().length) {
+                  @for (g of gruposHorarios(); track g.id) {
+                    <div class="slot-group">
+                      <div class="slot-group-head">
+                        <span class="material-symbols-rounded">{{ g.icono }}</span>
+                        <strong>{{ g.titulo }}</strong>
+                        <small>{{ g.slots.length }} {{ g.slots.length === 1 ? 'horario' : 'horarios' }}</small>
+                      </div>
+                      <div class="slots">
+                        @for (o of g.slots; track o.hora) {
+                          <button type="button" class="slot" [class.active]="hora() === o.hora" (click)="elegirHora(o)">
+                            {{ hora12(o.hora) }}
+                            @if (barberoId() === 'any') {
+                              <small>{{ barberoNombre(o.barberoId).split(' ')[0] }}</small>
+                            }
+                          </button>
+                        }
+                      </div>
                     </div>
                   }
-                </div>
+                } @else {
+                  <div class="no-slots">
+                    <span class="material-symbols-rounded">event_busy</span>
+                    <p>No hay horarios disponibles para esta fecha. Prueba otro día o servicio.</p>
+                  </div>
+                }
               }
 
               @case (4) {
@@ -151,7 +169,7 @@ interface DiaRapido {
                   <div class="sum-row"><span>Servicio</span><strong>{{ servicioNombre(servicioId()) }}</strong></div>
                   <div class="sum-row"><span>Barbero</span><strong>{{ barberoNombre(barberoResuelto()) }}</strong></div>
                   <div class="sum-row"><span>Fecha</span><strong>{{ fechaConDia(fecha()) }}</strong></div>
-                  <div class="sum-row"><span>Hora</span><strong>{{ hora() }}</strong></div>
+                  <div class="sum-row"><span>Hora</span><strong>{{ hora12(hora()) }}</strong></div>
                   <div class="sum-row"><span>Duración</span><strong>{{ servicio()?.duracionMin }} min</strong></div>
                   <div class="sum-row total"><span>Total estimado</span><strong class="price">{{ soles(servicio()?.precio ?? 0) }}</strong></div>
                 </div>
@@ -195,7 +213,7 @@ interface DiaRapido {
             }
             <div class="side-line"><span>Barbero</span><strong>{{ barberoLabel() }}</strong></div>
             <div class="side-line"><span>Fecha</span><strong>{{ fechaConDia(fecha()) }}</strong></div>
-            <div class="side-line"><span>Hora</span><strong>{{ hora() || '—' }}</strong></div>
+            <div class="side-line"><span>Hora</span><strong>{{ hora() ? hora12(hora()) : '—' }}</strong></div>
             <hr class="divider" />
             <div class="side-line total"><span>Total</span><strong class="price">{{ soles(servicio()?.precio ?? 0) }}</strong></div>
             <div class="trust">
@@ -218,6 +236,7 @@ export class ClienteReservarComponent {
   readonly iniciales = iniciales;
   readonly fechaConDia = fechaConDia;
   readonly fechaCorta = fechaCorta;
+  readonly hora12 = hora12;
 
   readonly hoy = this.data.hoy();
   readonly fechaMax = this.sumar(this.hoy, 30);
@@ -270,6 +289,26 @@ export class ClienteReservarComponent {
     return [...mapa.entries()]
       .map(([hora, barberoId]) => ({ hora, barberoId }))
       .sort((a, b) => a.hora.localeCompare(b.hora));
+  });
+
+  readonly gruposHorarios = computed<GrupoHorario[]>(() => {
+    const definiciones = [
+      { id: 'manana', titulo: 'Mañana', icono: 'wb_sunny', desde: 0, hasta: 12 },
+      { id: 'tarde', titulo: 'Tarde', icono: 'wb_twilight', desde: 12, hasta: 19 },
+      { id: 'noche', titulo: 'Noche', icono: 'nights_stay', desde: 19, hasta: 24 },
+    ];
+    const slots = this.horarios();
+    return definiciones
+      .map((d) => ({
+        id: d.id,
+        titulo: d.titulo,
+        icono: d.icono,
+        slots: slots.filter((o) => {
+          const h = Number(o.hora.split(':')[0]);
+          return h >= d.desde && h < d.hasta;
+        }),
+      }))
+      .filter((g) => g.slots.length > 0);
   });
 
   constructor() {

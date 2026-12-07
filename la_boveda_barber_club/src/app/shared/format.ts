@@ -23,6 +23,16 @@ export function horaDe(iso: string): string {
   return new Date(iso).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
 }
 
+export function hora12(hora: string): string {
+  if (!hora) return '';
+  const [hStr, mStr] = hora.split(':');
+  let h = Number(hStr);
+  const m = mStr ?? '00';
+  const sufijo = h >= 12 ? 'p.m.' : 'a.m.';
+  h = h % 12 || 12;
+  return `${h}:${m} ${sufijo}`;
+}
+
 export function fechaHora(iso: string): string {
   if (!iso) return '—';
   return `${fechaCorta(iso)} · ${horaDe(iso)}`;
